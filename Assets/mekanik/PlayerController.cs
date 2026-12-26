@@ -4,7 +4,8 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     public float moveSpeed = 5f;
-    public float jumpForce = 10f;
+    public float jumpForce = 11f;
+    public float fallMultiplier = 1.6f;   // düşerken ek yerçekimi
 
     Rigidbody2D rb;
     float move;
@@ -59,6 +60,11 @@ public class PlayerController : MonoBehaviour
             y = jumpForce;
             jumpRequested = false;
         }
+        // Düşerken ya da Space erken bırakılınca daha hızlı yere in
+        bool shortJump = isActive && y > 0f && !Input.GetKey(KeyCode.Space);
+        if (y < 0f || shortJump)
+            y += Physics2D.gravity.y * rb.gravityScale * (fallMultiplier - 1f) * Time.fixedDeltaTime;
+
         rb.linearVelocity = new Vector2(move * moveSpeed, y);
     }
 
