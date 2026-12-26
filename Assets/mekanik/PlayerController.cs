@@ -62,7 +62,7 @@ public class PlayerController : MonoBehaviour
         rb.linearVelocity = new Vector2(move * moveSpeed, y);
     }
 
-    bool IsGrounded()
+    public bool IsGrounded()
     {
         // Altında bir şeye değiyor mu? (zemin, kutu veya diğer karakter)
         ContactFilter2D filter = new ContactFilter2D();
