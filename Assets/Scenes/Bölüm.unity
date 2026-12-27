@@ -1352,7 +1352,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5e17dc70e26b874892a9903faceb856, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkillShooter
-  ballPrefab: {fileID: -3142709199967474976, guid: 3c5104a8698bd544c9f1652c8c4f4897, type: 3}
+  ballPrefab: {fileID: -3142709199967474976, guid: 0c2cee4cfcb805b4285e96ee1dd92be4, type: 3}
   cooldown: 0.5
 --- !u!1 &1264210703
 GameObject:
