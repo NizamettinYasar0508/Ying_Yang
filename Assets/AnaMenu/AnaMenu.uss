@@ -1,0 +1,81 @@
+/* Ölçüler 2000x2000'lik arka plan çiziminin pikselleridir. */
+.ekran {
+    flex-grow: 1;
+    overflow: hidden;
+    background-color: rgb(101, 102, 130);
+}
+
+.sahne {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 2000px;
+    height: 2000px;
+    margin-left: -1000px;
+    margin-top: -1000px;
+    background-image: url("arkaplan.png");
+}
+
+.baslik {
+    position: absolute;
+    left: 809px;
+    top: 500px;
+    width: 366px;
+    height: 70px;
+    color: rgb(0, 0, 0);
+    font-size: 48px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+/* Çizimdeki siyah çerçevenin içi */
+.panel {
+    position: absolute;
+    left: 809px;
+    top: 604px;
+    width: 366px;
+    height: 513px;
+    align-items: center;
+    justify-content: center;
+}
+
+.gizli {
+    display: none;
+}
+
+.menu-butonu {
+    width: 310px;
+    height: 73px;
+    margin: 12px 0;
+    padding: 0;
+    border-width: 9px;
+    border-radius: 5px;
+    border-color: rgb(0, 0, 0);
+    background-color: rgb(132, 132, 158);
+    color: rgb(0, 0, 0);
+    font-size: 32px;
+    -unity-text-align: middle-center;
+}
+
+.menu-butonu:hover {
+    background-color: rgb(160, 160, 188);
+}
+
+.menu-butonu:active {
+    background-color: rgb(100, 88, 150);
+}
+
+.menu-butonu:focus {
+    border-color: rgb(55, 42, 110);
+}
+
+.yazi {
+    color: rgb(0, 0, 0);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.ses-ayari {
+    width: 300px;
+    margin: 0 0 20px 0;
+}

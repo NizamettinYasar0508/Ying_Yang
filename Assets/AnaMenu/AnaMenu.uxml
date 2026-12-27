@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="AnaMenu.uss" />
+    <ui:VisualElement name="ekran" class="ekran">
+        <ui:VisualElement name="sahne" class="sahne">
+            <ui:Label name="baslik" text="oyun" class="baslik" />
+            <ui:VisualElement name="menu-paneli" class="panel">
+                <ui:Button name="oyna" text="oyna" class="menu-butonu" />
+                <ui:Button name="ses" text="ses" class="menu-butonu" />
+                <ui:Button name="ayarlar" text="ayarlar" class="menu-butonu" />
+            </ui:VisualElement>
+            <ui:VisualElement name="ses-paneli" class="panel gizli">
+                <ui:Label text="ses seviyesi" class="yazi" />
+                <ui:Slider name="ses-ayari" low-value="0" high-value="1" class="ses-ayari" />
+                <ui:Button name="ses-geri" text="geri" class="menu-butonu" />
+            </ui:VisualElement>
+            <ui:VisualElement name="ayarlar-paneli" class="panel gizli">
+                <ui:Label text="ayarlar" class="yazi" />
+                <ui:Button name="tam-ekran" text="tam ekran" class="menu-butonu" />
+                <ui:Button name="sifirla" text="sifirla" class="menu-butonu" />
+                <ui:Button name="ayarlar-geri" text="geri" class="menu-butonu" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
