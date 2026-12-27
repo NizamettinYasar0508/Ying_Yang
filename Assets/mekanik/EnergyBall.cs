@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
  
 [RequireComponent(typeof(Rigidbody2D), typeof(CircleCollider2D))]
 public class EnergyBall : MonoBehaviour
@@ -30,6 +30,9 @@ public class EnergyBall : MonoBehaviour
  
         FlipDoor flip = other.GetComponent<FlipDoor>();
         if (flip != null) flip.Flip();
+
+        WorldObject platform = other.GetComponent<WorldObject>();
+        if (platform != null) platform.Flip();
  
         Destroy(gameObject);
     }

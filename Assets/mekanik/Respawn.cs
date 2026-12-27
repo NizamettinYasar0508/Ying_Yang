@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 // GameManager'a eklenir.
@@ -10,6 +10,8 @@ public class Respawn : MonoBehaviour
     readonly Dictionary<PlayerController, Vector3> points = new Dictionary<PlayerController, Vector3>();
     readonly Dictionary<Rigidbody2D, Vector3> boxPoints = new Dictionary<Rigidbody2D, Vector3>();
     readonly Dictionary<FlipDoor, bool> doorStates = new Dictionary<FlipDoor, bool>();
+
+    readonly Dictionary<WorldObject, WorldObject.World> platformStates = new Dictionary<WorldObject, WorldObject.World>();
 
     void Start()
     {
@@ -29,6 +31,8 @@ public class Respawn : MonoBehaviour
         foreach (Rigidbody2D b in boxes) boxPoints[b] = b.transform.position;
         foreach (FlipDoor d in FindObjectsByType<FlipDoor>(FindObjectsSortMode.None))
             doorStates[d] = d.isLight;
+        foreach (WorldObject w in FindObjectsByType<WorldObject>(FindObjectsSortMode.None))
+            platformStates[w] = w.world;
     }
 
     void Update()
@@ -47,6 +51,8 @@ public class Respawn : MonoBehaviour
             foreach (var pair in boxPoints) Move(pair.Key, pair.Value);
             foreach (var pair in doorStates)
                 if (pair.Key.isLight != pair.Value) pair.Key.Flip();
+            foreach (var pair in platformStates)
+                if (pair.Key.world != pair.Value) pair.Key.Flip();
         }
     }
 
